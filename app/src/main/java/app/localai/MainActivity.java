@@ -41,6 +41,13 @@ public class MainActivity extends Activity {
     private native void    llamaAbortNative();
     private native void    llamaFreeNative();
 
+    /* ---- MODEL PATH (теперь на уровне MainActivity) ---- */
+    private String modelPath(String filename) {
+        File dir = new File(getFilesDir(), "models");
+        if (!dir.exists()) dir.mkdirs();
+        return new File(dir, filename).getAbsolutePath();
+    }
+
     private void applyTop(WebView w) {
         w.evaluateJavascript(
             "document.documentElement.style.setProperty('--top','" + top + "px')", null);
@@ -167,14 +174,12 @@ public class MainActivity extends Activity {
 
             @JavascriptInterface
             public String getModelPath(String filename) {
-                File dir = new File(getFilesDir(), "models");
-                if (!dir.exists()) dir.mkdirs();
-                return new File(dir, filename).getAbsolutePath();
+                return modelPath(filename);
             }
 
             @JavascriptInterface
             public boolean modelExists(String filename) {
-                File f = new File(getModelPath(filename));
+                File f = new File(modelPath(filename));
                 return f.exists() && f.length() > 1024 * 1024;
             }
 
@@ -239,7 +244,7 @@ public class MainActivity extends Activity {
     }
 
     private void downloadImpl(String urlStr, String filename) {
-        File target = new File(getModelPath(filename));
+        File target = new File(modelPath(filename));
         File tmp = new File(target.getAbsolutePath() + ".part");
         try {
             URL url = new URL(urlStr);
