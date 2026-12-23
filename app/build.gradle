@@ -1,46 +1,7 @@
 plugins { id 'com.android.application' }
-
 android {
-    namespace 'app.localai'
-    compileSdk 34
-
-    defaultConfig {
-        applicationId 'app.localai'
-        minSdk 26
-        targetSdk 34
-        versionCode 2
-        versionName '1.1'
-
-        ndk {
-            abiFilters 'arm64-v8a'
-        }
-
-        externalNativeBuild {
-            cmake {
-                cppFlags '-O3 -ffast-math -std=c++17'
-                arguments '-DANDROID_STL=c++_shared', '-DANDROID_PLATFORM=android-26'
-            }
-        }
-    }
-
-    externalNativeBuild {
-        cmake {
-            path 'src/main/cpp/CMakeLists.txt'
-            version '3.22.1'
-        }
-    }
-
-    packagingOptions {
-        jniLibs { useLegacyPackaging true }
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled false
-        }
-    }
+  namespace 'app.localai'
+  compileSdk 34
+  defaultConfig { applicationId 'app.localai'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
 }
-
-dependencies {
-    implementation 'androidx.webkit:webkit:1.11.0'
-}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0'; implementation 'androidx.core:core:1.13.1' }
