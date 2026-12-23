@@ -13,25 +13,40 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sim .glass{backdrop-filter:none!important;background:linear-gradient(160deg,#ffffff2e,#ffffff05 40%,#ffffff00 65%,#ffffff1a),rgba(var(--g),.97);box-shadow:inset 0 1px 1px #ffffff66,inset 0 -1px 1px #ffffff33,inset 0 0 14px #ffffff14,0 8px 24px #00000059}
 .sim:not(.dark) .glass{box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px #0000000f,0 8px 24px #00000029}
 .solid .glass{background:rgb(var(--g));backdrop-filter:none!important}
-#log{position:absolute;inset:0;overflow:auto;padding:calc(var(--top) + 72px) max(16px,50% - 384px) 110px;display:flex;flex-direction:column}
+#log{position:absolute;inset:0;overflow:auto;padding:calc(var(--top) + 72px) max(16px,50% - 384px) calc(var(--foot,100px) + 40px);display:flex;flex-direction:column}
 #log:empty::before{content:'';margin:auto;width:84px;height:84px;flex:none;background:url(gem.svg) center/contain no-repeat}
 .scrim{position:fixed;inset:0 0 auto;height:calc(var(--top) + 90px);background:linear-gradient(var(--bg) 15%,transparent);opacity:var(--scrim);pointer-events:none}
 header{position:fixed;top:calc(var(--top) + 8px);left:max(12px,50% - 388px);right:max(12px,50% - 388px);display:flex;justify-content:space-between}
 header button{height:44px;min-width:44px;border-radius:22px;display:grid;place-items:center}
 #pill{padding:0 18px;font-weight:600;font-size:15px}
-footer{position:fixed;bottom:10px;left:max(10px,50% - 390px);right:max(10px,50% - 390px);display:flex;align-items:flex-end;padding:5px;border-radius:27px}
+footer{position:fixed;bottom:10px;left:max(10px,50% - 390px);right:max(10px,50% - 390px);padding:8px;border-radius:27px}
+.bar{display:flex;align-items:center;gap:6px}#send{margin-left:auto}
 footer button{width:42px;height:42px;border-radius:21px;flex:none;display:grid;place-items:center}
-textarea{flex:1;min-width:0;resize:none;height:42px;max-height:140px;padding:9px 6px}textarea::placeholder{color:var(--dim)}
+textarea{display:block;width:100%;resize:none;height:42px;max-height:140px;padding:9px 10px}textarea::placeholder{color:var(--dim)}
 #send{background:var(--ac);color:#fff}
-#status{position:fixed;bottom:72px;left:50%;translate:-50%;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;padding:6px 16px;border-radius:18px;background:var(--soft);font-size:13px}#status:empty{display:none}
+footer #think{width:auto;height:36px;padding:0 14px 0 11px;display:flex;gap:7px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+footer #think[aria-pressed=true]{color:var(--ac);background:#8774e12b;box-shadow:inset 0 0 0 1px var(--ac)}
+#status{position:fixed;bottom:calc(var(--foot,100px) + 16px);left:50%;translate:-50%;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;padding:6px 16px;border-radius:18px;background:var(--soft);font-size:13px}#status:empty{display:none}
 .m{margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;animation:in .2s;flex:none}
 .user{align-self:flex-end;max-width:82%;background:var(--soft);padding:9px 16px;border-radius:22px}
 .m small{display:flex;gap:4px;margin-top:6px;color:var(--dim)}.m small button{width:30px;height:28px}.m small svg{width:17px;height:17px}
 .user small{display:none}.user.sel small{display:flex;justify-content:flex-end}
 .file{display:flex;gap:10px;align-items:center;margin-top:4px}.file i{min-width:40px;height:40px;border-radius:12px;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 12px system-ui}
 pre{background:#141416;color:#e4e2f0;padding:12px;border-radius:16px;overflow:auto;white-space:pre;margin:8px 0}pre button{display:block;margin-left:auto;color:#999}
+.card{display:flex;width:100%;gap:12px;align-items:center;text-align:left;margin:10px 0;padding:14px 16px;border-radius:14px;background:var(--soft);white-space:normal}
+.card i{width:36px;height:36px;border-radius:8px;flex:none;display:grid;place-items:center;background:#e0a0001f;color:#e0a000}
+.card b{display:block;font-size:15px;line-height:1.3}.card span{display:block;color:var(--dim);font-size:13px}.card>div{min-width:0}
+.card.live i{animation:p .8s infinite alternate}
+.think{margin:0 0 10px;color:var(--dim);font-size:14px}.think summary{cursor:pointer;list-style:none}.think summary::after{content:' ›'}.think[open] summary::after{content:' ⌄'}
+.think div{border-left:2px solid var(--line);padding-left:12px;margin-top:6px}
+.fade{animation:fade .5s ease-out both}@keyframes fade{from{opacity:0;filter:blur(3px)}}
+.acts{display:grid;grid-auto-flow:column;gap:8px}.acts button{min-height:46px;border-radius:16px;background:#7f7f7f22;font-weight:600}.acts #run{background:var(--ac);color:#fff}.acts #run[hidden]{display:none}
+#dname{font-size:17px;overflow-wrap:anywhere}#doc pre{margin:0;max-height:45vh;font-size:12px}
+#toast{position:fixed;z-index:3;left:12px;right:12px;bottom:calc(var(--foot,100px) + 20px);max-width:460px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px;border-radius:18px;background:var(--soft);box-shadow:0 6px 24px #0006;animation:in .2s}
+#toast:empty{display:none}#toast button{padding:8px 12px;color:var(--ac);font-weight:600}
+.row input{flex:1;min-width:0;padding:10px}
 .dots::after{content:'●';color:var(--dim);animation:p .8s infinite alternate}@keyframes p{to{opacity:.2}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
-#side{position:fixed;z-index:2;inset:0 auto 0 0;width:min(82%,310px);background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;padding:calc(var(--top) + 12px) 10px 12px;transform:translateX(-102%);transition:transform .25s}
+#side{position:fixed;z-index:2;inset:0 auto 0 0;width:min(82%,310px);background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;padding:calc(var(--top) + 12px) 10px 12px;transform:translateX(-102%);transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s;box-shadow:0 0 0 100vmax #0000}
 #side.open{transform:none;box-shadow:0 0 0 100vmax #0007}
 #find{background:var(--soft);border-radius:20px;padding:9px 16px}
 #list{flex:1;overflow:auto}.row{display:flex;border-radius:14px}.row button{padding:10px}
@@ -40,7 +55,10 @@ pre{background:#141416;color:#e4e2f0;padding:12px;border-radius:16px;overflow:au
 #cfg{display:flex;gap:12px;padding:10px}
 dialog{width:100%;max-width:480px;max-height:85%;margin:auto auto 0;padding:0;border:0;color:var(--fg);border-radius:32px 32px 0 0;overflow:auto}
 dialog.glass{background:rgba(var(--g),max(var(--a),.8))}.solid dialog.glass{background:rgb(var(--g))}
-dialog::backdrop{background:#0006}
+dialog::backdrop{background:linear-gradient(#000e,#0009)}
+dialog[open]{animation:up .36s cubic-bezier(.22,1,.36,1)}dialog[open]::backdrop{animation:dimIn .36s ease}
+dialog.out{animation:up .26s cubic-bezier(.4,0,1,1) reverse forwards}dialog.out::backdrop{animation:dimIn .26s ease reverse forwards}
+@keyframes up{from{transform:translateY(100%)}}@keyframes dimIn{from{opacity:0}}
 .sheet{padding:18px 14px 24px;display:grid;gap:12px}
 .g{background:rgba(127,127,127,.13);border-radius:20px;padding:2px 16px}
 .g label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:.5px solid var(--line)}.g label:last-child{border:0}
@@ -49,17 +67,18 @@ input[type=range]{width:55%;accent-color:var(--ac)}
 input[type=checkbox]{appearance:none;width:50px;height:30px;border-radius:15px;background:#7777 radial-gradient(circle 13px at 15px,#fff 98%,#0000);flex:none}
 input:checked[type=checkbox]{background:var(--ac) radial-gradient(circle 13px at 35px,#fff 98%,#0000)}
 #load{color:var(--ac);font-weight:600;min-height:48px;width:100%}#wipe{color:#ff453a;min-height:48px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){dialog::backdrop{animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 <main id="log"></main><div class="scrim"></div>
 <header><button id="menu" class="glass" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h11"/></svg></button><button id="pill" class="glass"><span id="title"></span></button><button id="new" class="glass" aria-label="New chat"><svg class="i" viewBox="0 0 24 24"><path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5M18.5 3.5a2.1 2.1 0 0 1 3 3L13 15l-4 1 1-4z"/></svg></button></header>
-<div id="status"></div>
-<footer class="glass"><button id="clip" aria-label="File"><svg class="i" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3 3 0 0 1 5 5l-9 9a1 1 0 0 1-2-2l8-8"/></svg></button><input type="file" id="file" accept=".txt,.md,.json,.csv,.js,.py,.java,.html,.css" hidden><textarea id="q" rows="1"></textarea><button id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></footer>
+<div id="status"></div><div id="toast"></div>
+<footer class="glass"><textarea id="q" rows="1"></textarea><div class="bar"><button id="clip" aria-label="File"><svg class="i" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3 3 0 0 1 5 5l-9 9a1 1 0 0 1-2-2l8-8"/></svg></button><input type="file" id="file" accept=".txt,.md,.json,.csv,.js,.py,.java,.html,.css" hidden><button id="think" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1"/></svg>Think</button><button id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></footer>
 <aside id="side"><input id="find"><div id="list"></div><button id="cfg"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span data-l="0"></span></button></aside>
 <dialog id="set" class="glass"><div class="sheet">
 <div class="g"><label><select id="model" style="flex:1;text-align:left"></select></label><button id="load"></button></div>
 <div class="g"><label><span data-l="1"></span><select id="gmode"><option value="real"><option value="sim"><option value="off"></select></label><label><span data-l="2"></span><input type="range" id="clear" min="0" max="100" step="1"></label><label><span data-l="3"></span><input type="range" id="gblur" min="0" max="30" step="1"></label><label><span data-l="4"></span><input type="range" id="bend" min="0" max="80" step="1"></label><label><span data-l="5"></span><input type="range" id="dim" min="0" max="100" step="1"></label></div>
-<div class="g"><label><span data-l="6"></span><input type="checkbox" id="theme"></label><label><span data-l="7"></span><select id="lang"><option value="ru">Русский<option value="uk">Українська<option value="en">English</select></label><label><span data-l="8"></span><input type="range" id="temp" min="0" max="1.5" step="0.1"></label><label><span data-l="9"></span><input type="range" id="max" min="64" max="1024" step="64"></label></div>
+<div class="g"><label><span data-l="6"></span><input type="checkbox" id="theme"></label><label><span data-l="7"></span><select id="lang"><option value="ru">Русский<option value="uk">Українська<option value="en">English</select></label><label><span data-l="8"></span><input type="range" id="temp" min="0" max="1.5" step="0.1"></label><label><span data-l="9"></span><select id="max"><option value="256"><option value="768"><option value="1536"><option value="3072"></select></label></div>
 <div class="g" style="text-align:center"><button id="wipe"></button></div>
 </div></dialog>
+<dialog id="doc" class="glass"><div class="sheet"><b id="dname"></b><div class="acts"><button id="run"></button><button id="dl"></button><button id="cp"></button></div><pre><code id="src"></code></pre></div></dialog>
 <script type="module" src="app.js"></script>
